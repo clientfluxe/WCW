@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KITHAUS — World Cup 2026 Jersey Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:     #0a0a0a;
+  --ink2:    #1a1a1a;
+  --ink3:    #2e2e2e;
+  --muted:   #888888;
+  --soft:    #c8c8c8;
+  --cream:   #f5f2ee;
+  --paper:   #faf9f7;
+  --white:   #ffffff;
+  --accent:  #d4a843;
+  --accent2: #c03a2b;
+  --green:   #1a5c3a;
+  --border:  rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--ink);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.4;
+}
+body:hover .cursor { opacity: 1; }
+
+/* ANNOUNCEMENT */
+.announce {
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+  padding: 11px 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+.announce-inner {
+  display: inline-flex;
+  gap: 64px;
+  animation: marqueeAnn 25s linear infinite;
+  white-space: nowrap;
+}
+.announce span { opacity: 0.5; }
+@keyframes marqueeAnn { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 40px rgba(0,0,0,0.07); }
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-logo-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+.nav-actions { display: flex; align-items: center; gap: 20px; }
+
+.nav-btn {
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 11px 22px;
+  border: none;
+  cursor: none;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-btn:hover { background: var(--ink2); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 101px);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  padding: 80px 64px 80px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  background: var(--paper);
+}
+
+.hero-left::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border2);
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: slideIn 0.9s 0.1s ease forwards;
+}
+.hero-tag::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--accent);
+}
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 7vw, 96px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  color: var(--ink);
+  opacity: 0;
+  animation: slideIn 0.9s 0.2s ease forwards;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-h1 .stroke {
+  -webkit-text-stroke: 1.5px var(--ink);
+  color: transparent;
+}
+
+.hero-p {
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 360px;
+  opacity: 0;
+  animation: slideIn 0.9s 0.35s ease forwards;
+}
+
+.hero-actions {
+  margin-top: 44px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: slideIn 0.9s 0.45s ease forwards;
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn-dark::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 0;
+  background: var(--accent);
+  transition: height 0.3s;
+  z-index: 0;
+}
+.btn-dark span { position: relative; z-index: 1; }
+.btn-dark:hover::after { height: 100%; }
+.btn-dark:hover { color: var(--ink); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border: 1px solid var(--border2);
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s;
+  cursor: none;
+}
+.btn-ghost:hover { border-color: var(--ink); background: var(--cream); }
+
+.hero-stats {
+  margin-top: 60px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 40px;
+  opacity: 0;
+  animation: slideIn 0.9s 0.55s ease forwards;
+}
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* HERO RIGHT — jersey showcase */
+.hero-right {
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeIn 1.2s 0.3s ease forwards;
+}
+
+.hero-right-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 60% 50%, rgba(212,168,67,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(192,58,43,0.06) 0%, transparent 60%);
+}
+
+.jersey-showcase {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.jersey-main {
+  font-size: 180px;
+  line-height: 1;
+  filter: drop-shadow(0 40px 80px rgba(0,0,0,0.12));
+  animation: float 5s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+}
+
+.jersey-label {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+}
+.jersey-nation {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ink3);
+}
+.jersey-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* floating chips */
+.hero-chip {
+  position: absolute;
+  background: var(--white);
+  border: 1px solid var(--border2);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  animation: chipFloat 6s ease-in-out infinite;
+}
+.hero-chip:nth-child(2) { top: 15%; right: 8%; animation-delay: -2s; }
+.hero-chip:nth-child(3) { bottom: 22%; left: 6%; animation-delay: -4s; }
+.hero-chip:nth-child(4) { top: 30%; left: 5%; animation-delay: -1s; }
+
+@keyframes chipFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.chip-icon { font-size: 20px; }
+.chip-text { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); line-height: 1.4; }
+.chip-sub { color: var(--muted); font-size: 9px; }
+
+/* countdown floating chip */
+.countdown-chip {
+  position: absolute;
+  bottom: 20%;
+  right: 5%;
+  background: var(--ink);
+  color: var(--white);
+  padding: 16px 20px;
+  animation: chipFloat 6s ease-in-out -3s infinite;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+.countdown-chip .chip-text { color: rgba(255,255,255,0.5); }
+.countdown-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+#heroTimer { color: var(--accent); }
+
+/* SECTION WRAPPER */
+.section { padding: 100px 80px; }
+.section-sm { padding: 64px 80px; }
+
+.section-header { margin-bottom: 60px; }
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.section-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+.section-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+.section-h2 em { font-style: italic; color: var(--accent); }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 0 80px; }
+
+/* ── FEATURED GRID ── */
+.featured-section { background: var(--white); }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
+  background: var(--border);
+}
+
+.feat-card {
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  transition: background 0.3s;
+}
+.feat-card:hover { background: var(--cream); }
+.feat-card.large { grid-row: 1 / 3; }
+
+.feat-card-inner {
+  padding: 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+.feat-card.large .feat-card-inner { min-height: 580px; justify-content: space-between; }
+
+.feat-nation-flag { font-size: 48px; margin-bottom: 16px; transition: transform 0.4s; }
+.feat-card:hover .feat-nation-flag { transform: scale(1.15) rotate(-5deg); }
+.feat-card.large .feat-nation-flag { font-size: 96px; }
+
+.feat-nation {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.feat-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.feat-card.large .feat-name { font-size: 38px; }
+
+.feat-bottom { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; padding-top: 24px; }
+
+.feat-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+.feat-price .was { text-decoration: line-through; color: var(--soft); font-size: 11px; display: block; margin-bottom: 2px; }
+
+.feat-add {
+  width: 44px; height: 44px;
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: none;
+  transition: background 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+.feat-add:hover { background: var(--accent); transform: scale(1.08); }
+
+.feat-badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  margin-bottom: 16px;
+  background: var(--ink);
+  color: var(--white);
+}
+.feat-badge.gold { background: var(--accent); color: var(--ink); }
+.feat-badge.red { background: var(--accent2); }
+
+/* ── NATIONS STRIP ── */
+.nations-strip {
+  background: var(--ink);
+  overflow: hidden;
+  padding: 22px 0;
+  display: flex;
+}
+.nations-track {
+  display: flex;
+  gap: 0;
+  animation: nationsScroll 35s linear infinite;
+  white-space: nowrap;
+  will-change: transform;
+}
+@keyframes nationsScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.nation-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 36px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  transition: color 0.3s;
+}
+.nation-pill:hover { color: var(--accent); }
+.nation-pill .nf { font-size: 18px; }
+
+/* ── PRODUCT ROW (horizontal scroll) ── */
+.products-section { background: var(--paper); }
+
+.products-scroll-wrap { position: relative; }
+.products-scroll {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
+  background: var(--border);
+}
+.products-scroll::-webkit-scrollbar { display: none; }
+
+.p-card {
+  flex: 0 0 320px;
+  background: var(--white);
+  scroll-snap-align: start;
+  cursor: none;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.p-card:hover { background: var(--cream); }
+
+.p-card-img {
+  height: 340px;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 110px;
+  transition: transform 0.5s cubic-bezier(0.23,1,0.32,1);
+  position: relative;
+  overflow: hidden;
+}
+.p-card:hover .p-card-img { background: var(--paper); }
+.p-card-img-inner { transition: transform 0.5s cubic-bezier(0.23,1,0.32,1); }
+.p-card:hover .p-card-img-inner { transform: scale(1.08) translateY(-8px) rotate(3deg); }
+
+.p-card-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  background: var(--ink);
+  color: var(--white);
+}
+.p-card-badge.accent { background: var(--accent); color: var(--ink); }
+.p-card-badge.red { background: var(--accent2); }
+
+.p-card-quick {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px;
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1);
+  cursor: none;
+  border: none;
+  width: 100%;
+}
+.p-card:hover .p-card-quick { transform: translateY(0); }
+
+.p-card-info { padding: 24px 24px 28px; border-top: 1px solid var(--border); }
+.p-card-nation {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.p-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.p-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.p-card-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+.p-card-price s { color: var(--soft); font-size: 11px; margin-right: 6px; }
+
+.p-card-sizes { display: flex; gap: 4px; }
+.size-dot {
+  width: 26px; height: 26px;
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  transition: all 0.2s;
+  cursor: none;
+}
+.size-dot:hover { border-color: var(--ink); color: var(--ink); background: var(--cream); }
+
+/* scroll arrows */
+.scroll-arrows { display: flex; gap: 8px; margin-top: 28px; justify-content: flex-end; }
+.arr-btn {
+  width: 48px; height: 48px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  font-size: 18px;
+  transition: all 0.2s;
+  color: var(--ink);
+}
+.arr-btn:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+/* ── BUNDLE EDITORIAL ── */
+.bundle-section {
+  background: var(--ink);
+  color: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.bundle-left {
+  padding: 100px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bundle-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.bundle-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+
+.bundle-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  margin-bottom: 28px;
+}
+.bundle-h2 em { font-style: italic; color: var(--accent); }
+
+.bundle-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.5);
+  max-width: 360px;
+  margin-bottom: 40px;
+}
+
+.bundle-includes { list-style: none; margin-bottom: 48px; display: flex; flex-direction: column; gap: 16px; }
+.bundle-includes li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+}
+.bundle-includes li::before {
+  content: '';
+  width: 18px; height: 18px;
+  border: 1px solid var(--accent);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5l2.5 2.5L8 3' stroke='%23d4a843' stroke-width='1.2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+
+.bundle-price-row { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 32px; }
+.bundle-price-new {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.bundle-price-old {
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  color: rgba(255,255,255,0.2);
+  text-decoration: line-through;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 18px 40px;
+  border: none;
+  cursor: none;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s;
+  font-weight: 500;
+}
+.btn-accent:hover { background: var(--white); transform: translateY(-2px); }
+
+.lemon-note {
+  margin-top: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bundle-right {
+  position: relative;
+  background: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bundle-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(212,168,67,0.08) 0%, transparent 70%);
+}
+
+.bundle-emojis-wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 60px;
+}
+
+.bundle-item-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.bundle-item-card:hover { border-color: rgba(212,168,67,0.3); background: rgba(212,168,67,0.04); }
+.bundle-item-card .b-emoji { font-size: 48px; }
+.bundle-item-card .b-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ── REVIEWS ── */
+.reviews-section { background: var(--cream); }
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+  margin-top: 0;
+}
+
+.review-card {
+  background: var(--white);
+  padding: 44px 40px;
+  transition: background 0.3s;
+}
+.review-card:hover { background: var(--paper); }
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 20px;
+}
+.star { color: var(--accent); font-size: 14px; }
+
+.review-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink3);
+  margin-bottom: 28px;
+  font-style: italic;
+}
+
+.review-author { display: flex; align-items: center; gap: 14px; }
+.review-avatar {
+  width: 48px; height: 48px;
+  background: var(--cream);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.review-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.review-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ── URGENCY STRIP ── */
+.urgency-strip {
+  background: var(--accent2);
+  padding: 0;
+  overflow: hidden;
+}
+.urgency-inner {
+  display: flex;
+  gap: 0;
+  animation: urgencyScroll 20s linear infinite;
+  white-space: nowrap;
+}
+@keyframes urgencyScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.urgency-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 40px;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+}
+.urgency-seg .dot { width: 5px; height: 5px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+/* ── FINAL CTA ── */
+.cta-section {
+  background: var(--paper);
+  padding: 140px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-bg-text {
+  position: absolute;
+  bottom: -30px;
+  left: -20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 220px;
+  font-weight: 900;
+  color: rgba(0,0,0,0.025);
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -8px;
+  user-select: none;
+}
+
+.cta-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -2.5px;
+  position: relative;
+}
+.cta-h2 em { font-style: italic; color: var(--accent); }
+
+.cta-right { position: relative; }
+.cta-desc {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 36px;
+}
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.trust-icon { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+.trust-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.trust-sub { color: var(--muted); font-size: 9px; }
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.4);
+  padding: 60px 80px 40px;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.footer-logo-wrap .footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.footer-tagline {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  margin-top: 8px;
+}
+.footer-cols { display: flex; gap: 80px; flex-wrap: wrap; }
+.footer-col-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 20px;
+}
+.footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: none;
+}
+.footer-col-links a:hover { color: var(--accent); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.lemon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 6px 14px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* ── MODAL ── */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,0.75);
+  z-index: 900;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(6px);
+}
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+  animation: modalIn 0.35s cubic-bezier(0.23,1,0.32,1) forwards;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  padding: 36px 40px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+.modal-close-btn {
+  background: none; border: none;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  color: var(--muted);
+  font-size: 20px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+.modal-close-btn:hover { color: var(--ink); }
+
+.modal-body { padding: 32px 40px 36px; }
+
+.modal-product {
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  margin-bottom: 28px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.modal-price-row { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+.modal-price-new {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.modal-price-old {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--soft);
+  text-decoration: line-through;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+.modal-checkout-btn {
+  width: 100%;
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 18px;
+  border: none;
+  cursor: none;
+  transition: background 0.2s;
+  margin-bottom: 12px;
+}
+.modal-checkout-btn:hover { background: var(--accent); color: var(--ink); }
+.modal-secure {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ANIMATIONS */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 400px; }
+  .featured-grid { grid-template-columns: 1fr 1fr; }
+  .feat-card.large { grid-column: 1 / -1; grid-row: auto; }
+  .bundle-section { grid-template-columns: 1fr; }
+  .bundle-right { min-height: 360px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .cta-section { grid-template-columns: 1fr; }
+  .section { padding: 70px 32px; }
+  .section-sm { padding: 48px 32px; }
+  .divider { margin: 0 32px; }
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  footer { padding: 48px 32px 32px; }
+  .modal-body, .modal-header { padding-left: 28px; padding-right: 28px; }
+  .bundle-left { padding: 60px 40px; }
+  .hero-left { padding: 60px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- ANNOUNCEMENT STRIP -->
+<div class="announce">
+  <div class="announce-inner">
+    <span>Free shipping on orders $49+ &nbsp;·&nbsp;</span>
+    World Cup 2026 — USA · Canada · Mexico &nbsp;·&nbsp;
+    <span>Ships in 24 hours &nbsp;·&nbsp;</span>
+    48 nations · all kits available &nbsp;·&nbsp;
+    <span>Order by June 8 for pre-kickoff delivery &nbsp;·&nbsp;</span>
+    Free shipping on orders $49+ &nbsp;·&nbsp;
+    <span>World Cup 2026 — USA · Canada · Mexico &nbsp;·&nbsp;</span>
+    Ships in 24 hours &nbsp;·&nbsp;
+    <span>48 nations · all kits available &nbsp;·&nbsp;</span>
+    Order by June 8 for pre-kickoff delivery &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <div>
+      KITHAUS
+      <div class="nav-logo-sub">World Cup 2026</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#jerseys">Jerseys</a></li>
+    <li><a href="#bundles">Bundles</a></li>
+    <li><a href="#nations">Nations</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#jerseys" class="nav-btn"><span>Shop Now</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="hero-tag">Est. 2026 · Official Fan Kits</div>
+    <h1 class="hero-h1">
+      Wear<br>
+      <em>Your</em><br>
+      <span class="stroke">Nation.</span>
+    </h1>
+    <p class="hero-p">Premium fan jerseys for all 48 nations competing in the greatest tournament on earth. Crafted for the stands, the streets, and the screen.</p>
+    <div class="hero-actions">
+      <a href="#jerseys" class="btn-dark"><span>Shop Jerseys</span></a>
+      <a href="#bundles" class="btn-ghost">View Bundles</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">48</div>
+        <div class="hero-stat-label">Nations</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">12K+</div>
+        <div class="hero-stat-label">Shipped</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4.9★</div>
+        <div class="hero-stat-label">Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+
+    <!-- Floating chips -->
+    <div class="hero-chip" style="top:14%;right:7%">
+      <span class="chip-icon">🔥</span>
+      <div class="chip-text">Best Seller<br><span class="chip-sub">Brazil Kit · 843 sold</span></div>
+    </div>
+    <div class="hero-chip" style="bottom:24%;left:5%">
+      <span class="chip-icon">🚀</span>
+      <div class="chip-text">Ships Today<br><span class="chip-sub">Order before 3pm</span></div>
+    </div>
+    <div class="hero-chip" style="top:32%;left:4%">
+      <span class="chip-icon">⭐</span>
+      <div class="chip-text">4.9 / 5.0<br><span class="chip-sub">2,400+ reviews</span></div>
+    </div>
+
+    <!-- Countdown chip -->
+    <div class="countdown-chip">
+      <div class="chip-text">Kickoff in</div>
+      <div class="countdown-num" id="heroTimer">—</div>
+    </div>
+
+    <div class="jersey-showcase">
+      <div class="jersey-main">🥇</div>
+    </div>
+
+    <div class="jersey-label">
+      <div class="jersey-nation">Watch Party Bundle — Most Popular</div>
+      <div class="jersey-price">From $38 · 48 Nations Available</div>
+    </div>
+  </div>
+</div>
+
+<!-- NATIONS STRIP -->
+<div class="nations-strip" id="nations">
+  <div class="nations-track">
+    <span class="nation-pill"><span class="nf">🇧🇷</span> Brazil</span>
+    <span class="nation-pill"><span class="nf">🇦🇷</span> Argentina</span>
+    <span class="nation-pill"><span class="nf">🇫🇷</span> France</span>
+    <span class="nation-pill"><span class="nf">🇩🇪</span> Germany</span>
+    <span class="nation-pill"><span class="nf">🇬🇧</span> England</span>
+    <span class="nation-pill"><span class="nf">🇪🇸</span> Spain</span>
+    <span class="nation-pill"><span class="nf">🇵🇹</span> Portugal</span>
+    <span class="nation-pill"><span class="nf">🇳🇬</span> Nigeria</span>
+    <span class="nation-pill"><span class="nf">🇺🇸</span> USA</span>
+    <span class="nation-pill"><span class="nf">🇯🇵</span> Japan</span>
+    <span class="nation-pill"><span class="nf">🇲🇽</span> Mexico</span>
+    <span class="nation-pill"><span class="nf">🇨🇦</span> Canada</span>
+    <span class="nation-pill"><span class="nf">🇳🇱</span> Netherlands</span>
+    <span class="nation-pill"><span class="nf">🇨🇴</span> Colombia</span>
+    <span class="nation-pill"><span class="nf">🇰🇷</span> South Korea</span>
+    <span class="nation-pill"><span class="nf">🇸🇳</span> Senegal</span>
+    <span class="nation-pill"><span class="nf">🇧🇪</span> Belgium</span>
+    <span class="nation-pill"><span class="nf">🇺🇾</span> Uruguay</span>
+    <!-- duplicate -->
+    <span class="nation-pill"><span class="nf">🇧🇷</span> Brazil</span>
+    <span class="nation-pill"><span class="nf">🇦🇷</span> Argentina</span>
+    <span class="nation-pill"><span class="nf">🇫🇷</span> France</span>
+    <span class="nation-pill"><span class="nf">🇩🇪</span> Germany</span>
+    <span class="nation-pill"><span class="nf">🇬🇧</span> England</span>
+    <span class="nation-pill"><span class="nf">🇪🇸</span> Spain</span>
+    <span class="nation-pill"><span class="nf">🇵🇹</span> Portugal</span>
+    <span class="nation-pill"><span class="nf">🇳🇬</span> Nigeria</span>
+    <span class="nation-pill"><span class="nf">🇺🇸</span> USA</span>
+    <span class="nation-pill"><span class="nf">🇯🇵</span> Japan</span>
+    <span class="nation-pill"><span class="nf">🇲🇽</span> Mexico</span>
+    <span class="nation-pill"><span class="nf">🇨🇦</span> Canada</span>
+    <span class="nation-pill"><span class="nf">🇳🇱</span> Netherlands</span>
+    <span class="nation-pill"><span class="nf">🇨🇴</span> Colombia</span>
+    <span class="nation-pill"><span class="nf">🇰🇷</span> South Korea</span>
+    <span class="nation-pill"><span class="nf">🇸🇳</span> Senegal</span>
+    <span class="nation-pill"><span class="nf">🇧🇪</span> Belgium</span>
+    <span class="nation-pill"><span class="nf">🇺🇾</span> Uruguay</span>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section class="featured-section section" id="featured">
+  <div class="section-header reveal">
+    <div class="section-tag">Editor's Picks</div>
+    <h2 class="section-h2">The <em>Standouts</em></h2>
+  </div>
+  <div class="featured-grid reveal reveal-delay-1">
+
+    <!-- Large card -->
+    <div class="feat-card large" onclick="openModal('Brazil Fan Jersey', '$38', '$55', '🇧🇷 Brazil · Fan Jersey 2026')">
+      <div class="feat-card-inner">
+        <div>
+          <div class="feat-badge gold">🔥 Best Seller</div>
+          <div class="feat-nation-flag">🇧🇷</div>
+          <p class="feat-nation">Brazil · South America</p>
+          <p class="feat-name">Official Fan<br>Jersey 2026</p>
+        </div>
+        <div class="feat-bottom">
+          <div class="feat-price"><span class="was">$55.00</span>$38.00</div>
+          <button class="feat-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top right -->
+    <div class="feat-card" onclick="openModal('Argentina Watch Party Kit', '$52', '$70', '🇦🇷 Argentina · Watch Party Kit')">
+      <div class="feat-card-inner">
+        <div class="feat-badge">Limited Run</div>
+        <div class="feat-nation-flag">🇦🇷</div>
+        <p class="feat-nation">Argentina · La Albiceleste</p>
+        <p class="feat-name">Watch Party Kit</p>
+        <div class="feat-bottom">
+          <div class="feat-price"><span class="was">$70.00</span>$52.00</div>
+          <button class="feat-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top right 2 -->
+    <div class="feat-card" onclick="openModal('France Supporter Scarf', '$29', '$42', '🇫🇷 France · Supporter Scarf')">
+      <div class="feat-card-inner">
+        <div class="feat-badge red">New Arrival</div>
+        <div class="feat-nation-flag">🇫🇷</div>
+        <p class="feat-nation">France · Les Bleus</p>
+        <p class="feat-name">Supporter Scarf</p>
+        <div class="feat-bottom">
+          <div class="feat-price"><span class="was">$42.00</span>$29.00</div>
+          <button class="feat-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom right -->
+    <div class="feat-card" onclick="openModal('Rival Nations Couples Set', '$64', null, '⚔️ Rival Nations · Couples Set')">
+      <div class="feat-card-inner">
+        <div class="feat-badge">Trending</div>
+        <div class="feat-nation-flag">💑</div>
+        <p class="feat-nation">Mixed Nations · Couples</p>
+        <p class="feat-name">Rival Nations Set</p>
+        <div class="feat-bottom">
+          <div class="feat-price">$64.00</div>
+          <button class="feat-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom right 2 -->
+    <div class="feat-card" onclick="openModal('Pet Fan Kit', '$22', null, '🐾 Custom Pet Fan Kit')">
+      <div class="feat-card-inner">
+        <div class="feat-badge gold">Viral</div>
+        <div class="feat-nation-flag">🐾</div>
+        <p class="feat-nation">Pet Collection</p>
+        <p class="feat-name">Custom Pet<br>Fan Kit</p>
+        <div class="feat-bottom">
+          <div class="feat-price">$22.00</div>
+          <button class="feat-add">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ALL JERSEYS -->
+<section class="products-section section" id="jerseys">
+  <div class="section-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px">
+    <div>
+      <div class="section-tag">Full Collection</div>
+      <h2 class="section-h2">All <em>48</em><br>Nations</h2>
+    </div>
+    <div class="scroll-arrows">
+      <button class="arr-btn" id="scrollLeft">←</button>
+      <button class="arr-btn" id="scrollRight">→</button>
+    </div>
+  </div>
+
+  <div class="products-scroll-wrap reveal reveal-delay-1">
+    <div class="products-scroll" id="productScroll">
+
+      <div class="p-card">
+        <div class="p-card-img">
+          <div class="p-card-badge accent">🔥 Hot</div>
+          <div class="p-card-img-inner">🇧🇷</div>
+          <button class="p-card-quick" onclick="openModal('Brazil Fan Jersey','$38','$55','🇧🇷 Brazil · Fan Jersey 2026')">Quick Buy — $38</button>
+        </div>
+        <div class="p-card-info">
+          <div class="p-card-nation">🇧🇷 Brazil</div>
+          <div class="p-card-name">Fan Jersey 2026</div>
+          <div class="p-card-footer">
+            <div class="p-card-price"><s>$55</s> $38</div>
+            <div class="p-card-sizes">
+              <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img">
+          <div class="p-card-badge">Champion</div>
+          <div class="p-card-img-inner">🇦🇷</div>
+          <button class="p-card-quick" onclick="openModal('Argentina Fan Jersey','$38','$55','🇦🇷 Argentina · Fan Jersey 2026')">Quick Buy — $38</button>
+        </div>
+        <div class="p-card-info">
+          <div class="p-card-nation">🇦🇷 Argentina</div>
+          <div class="p-card-name">Fan Jersey 2026</div>
+          <div class="p-card-footer">
+            <div class="p-card-price"><s>$55</s> $38</div>
+            <div class="p-card-sizes">
+              <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img">
+          <div class="p-card-badge red">New</div>
+          <div class="p-card-img-inner">🇫🇷</div>
+          <button class="p-card-quick" onclick="openModal('France Fan Jersey','$38','$55','🇫🇷 France · Fan Jersey 2026')">Quick Buy — $38</button>
+        </div>
+        <div class="p-card-info">
+          <div class="p-card-nation">🇫🇷 France</div>
+          <div class="p-card-name">Fan Jersey 2026</div>
+          <div class="p-card-footer">
+            <div class="p-card-price"><s>$55</s> $38</div>
+            <div class="p-card-sizes">
+              <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img">
+          <div class="p-card-img-inner">🇩🇪</div>
+          <button class="p-card-quick" onclick="openModal('Germany Fan Jersey','$38','$55','🇩🇪 Germany · Fan Jersey 2026')">Quick Buy — $38</button>
+        </div>
+        <div class="p-card-info">
+          <div class="p-card-nation">🇩🇪 Germany</div>
+          <div class="p-card-name">Fan Jersey 2026</div>
+          <div class="p-card-footer">
+            <div class="p-card-price"><s>$55</s> $38</div>
+            <div class="p-card-sizes">
+              <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img">
+          <div class="p-card-badge accent">Trending</div>
+          <div class="p-card-img-inner">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+          <button class="p-card-quick" onclick="openModal('England Fan Jersey','$38','$55','🏴󠁧󠁢󠁥󠁮󠁧󠁿 England · Fan Jersey 2026')">Quick Buy — $38</button>
+        </div>
+        <div class="p-card-info">
+          <div class="p-card-nation">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</div>
+          <div class="p-card-name">Fan Jersey 2026</div>
+          <div class="p-card-footer">
+            <div class="p-card-price"><s>$55</s> $38</div>
+            <div class="p-card-sizes">
+              <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img">
+          <div class="p-card-img-inner">🇪🇸</div>
+          <button class="p-card-quick" onclick="openModal('Spain Fan Jersey','$38','$55','🇪🇸 Spain · Fan Jersey 2026')">Quick Buy — $38</button>
+        </div>
+        <div class="p-card-info">
+          <div class="p-card-nation">🇪🇸 Spain</div>
+          <div class="p-card-name">Fan Jersey 2026</div>
+          <div class="p-card-footer">
+            <div class="p-card-price"><s>$55</s> $38</div>
+            <div class="p-card-sizes">
+              <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img">
+          <div class="p-card-badge red">Popular</div>
+          <div class="p-card-img-inner">🇵🇹</div>
+          <button class="p-card-quick" onclick="openModal('Portugal Fan Jersey','$38','$55','🇵🇹 Portugal · Fan Jersey 2026')">Quick Buy — $38</button>
+        </div>
+        <div class="p-card-info">
+          <div class="p-card-nation">🇵🇹 Portugal</div>
+          <div class="p-card-name">Fan Jersey 2026</div>
+          <div class="p-card-footer">
+            <div class="p-card-price"><s>$55</s> $38</div>
+            <div class="p-card-sizes">
+              <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img">
+          <div class="p-card-img-inner">🇳🇬</div>
+          <button class="p-card-quick" onclick="openModal('Nigeria Fan Jersey','$38','$55','🇳🇬 Nigeria · Fan Jersey 2026')">Quick Buy — $38</button>
+        </div>
+        <div class="p-card-info">
+          <div class="p-card-nation">🇳🇬 Nigeria</div>
+          <div class="p-card-name">Fan Jersey 2026</div>
+          <div class="p-card-footer">
+            <div class="p-card-price"><s>$55</s> $38</div>
+            <div class="p-card-sizes">
+              <div class="size-dot">S</div><div class="size-dot">M</div><div class="size-dot">L</div><div class="size-dot">XL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- URGENCY STRIP -->
+<div class="urgency-strip">
+  <div class="urgency-inner">
+    <span class="urgency-seg"><span class="dot"></span> Order by June 8 — Guaranteed pre-kickoff delivery</span>
+    <span class="urgency-seg"><span class="dot"></span> Limited stock per nation — don't wait</span>
+    <span class="urgency-seg"><span class="dot"></span> Free shipping on $49+</span>
+    <span class="urgency-seg"><span class="dot"></span> 30-day returns · no questions asked</span>
+    <span class="urgency-seg"><span class="dot"></span> Order by June 8 — Guaranteed pre-kickoff delivery</span>
+    <span class="urgency-seg"><span class="dot"></span> Limited stock per nation — don't wait</span>
+    <span class="urgency-seg"><span class="dot"></span> Free shipping on $49+</span>
+    <span class="urgency-seg"><span class="dot"></span> 30-day returns · no questions asked</span>
+  </div>
+</div>
+
+<!-- BUNDLE -->
+<div class="bundle-section" id="bundles">
+  <div class="bundle-left">
+    <div class="bundle-tag">Best Value</div>
+    <h2 class="bundle-h2">Ultimate<br><em>Watch Party</em><br>Bundle</h2>
+    <p class="bundle-desc">The complete package for the perfect viewing night. Five premium items, one knockout price.</p>
+    <ul class="bundle-includes">
+      <li>2× Fan Jerseys — your choice of nation</li>
+      <li>48-Nation Mini Flag Complete Set</li>
+      <li>Watch Party Decoration Kit</li>
+      <li>Score Tracker Print Pack (Digital)</li>
+      <li>Exclusive Supporter Scarf</li>
+    </ul>
+    <div class="bundle-price-row">
+      <div class="bundle-price-new">$89</div>
+      <div class="bundle-price-old">$180</div>
+    </div>
+    <a href="#" class="btn-accent" onclick="openModal('Ultimate Watch Party Bundle','$89','$180','🏆 Ultimate Watch Party Bundle — 5 Items')">Claim the Bundle</a>
+    <div class="lemon-note">🍋 Secure checkout · Powered by Lemon Squeezy</div>
+  </div>
+  <div class="bundle-right">
+    <div class="bundle-emojis-wrap">
+      <div class="bundle-item-card">
+        <div class="b-emoji">🎽</div>
+        <div class="b-label">2× Fan<br>Jerseys</div>
+      </div>
+      <div class="bundle-item-card">
+        <div class="b-emoji">🚩</div>
+        <div class="b-label">Mini Flag<br>Set</div>
+      </div>
+      <div class="bundle-item-card">
+        <div class="b-emoji">🎉</div>
+        <div class="b-label">Decoration<br>Kit</div>
+      </div>
+      <div class="bundle-item-card">
+        <div class="b-emoji">📊</div>
+        <div class="b-label">Score<br>Tracker</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section section" id="reviews">
+  <div class="section-header reveal" style="margin-bottom:48px">
+    <div class="section-tag">Social Proof</div>
+    <h2 class="section-h2">Fans <em>Love</em> It</h2>
+  </div>
+  <div class="reviews-grid reveal reveal-delay-1">
+
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"Ordered the Brazil kit for the whole family — three kids, two adults. Quality is unreal, stitching is immaculate, and it arrived in exactly 2 days. We got more compliments at the sports bar than I can count."</p>
+      <div class="review-author">
+        <div class="review-avatar">🇧🇷</div>
+        <div>
+          <div class="review-name">Carlos M.</div>
+          <div class="review-meta">São Paulo · Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"The Rival Nations couples set is absolute genius. My partner supports France, I'm Argentine. Wore them together for the final — perfect tension, perfect gift. The fabric is premium, not cheap fan merch at all."</p>
+      <div class="review-author">
+        <div class="review-avatar">⚔️</div>
+        <div>
+          <div class="review-name">Julien & Sofia</div>
+          <div class="review-meta">Paris · Verified Buyers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"Watch party bundle completely transformed my living room. The flag set alone inspired 8 TikTok videos from my guests. Shipped fast, looked incredible. Already ordered the bundle for my brother."</p>
+      <div class="review-author">
+        <div class="review-avatar">🇺🇸</div>
+        <div>
+          <div class="review-name">Jake R.</div>
+          <div class="review-meta">Houston, TX · Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="cta-bg-text">2026</div>
+  <div class="reveal">
+    <h2 class="cta-h2">The Game<br>Is <em>On.</em><br>Are You?</h2>
+  </div>
+  <div class="cta-right reveal reveal-delay-2">
+    <p class="cta-desc">3.5 billion people will watch the 2026 World Cup. Only the sharpest fans will look the part. Limited kits available — don't get caught empty-handed.</p>
+    <a href="#jerseys" class="btn-dark" style="font-size:12px;letter-spacing:2.5px;padding:18px 44px"><span>Shop the Full Collection</span></a>
+    <div class="trust-grid" style="margin-top:36px">
+      <div class="trust-item">
+        <span class="trust-icon">🔒</span>
+        <div>
+          <div class="trust-label">Secure Checkout</div>
+          <div class="trust-sub" style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">256-bit SSL · Lemon Squeezy</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">🚀</span>
+        <div>
+          <div class="trust-label">Ships in 24 Hours</div>
+          <div class="trust-sub" style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">Worldwide delivery</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">↩️</span>
+        <div>
+          <div class="trust-label">30-Day Returns</div>
+          <div class="trust-sub" style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">No questions asked</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">⭐</span>
+        <div>
+          <div class="trust-label">4.9 Star Rating</div>
+          <div class="trust-sub" style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">2,400+ verified reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo-wrap">
+      <div class="footer-logo">KITHAUS</div>
+      <div class="footer-tagline">Premium Fan Jerseys · World Cup 2026</div>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-col-links">
+          <li><a href="#">All Jerseys</a></li>
+          <li><a href="#">Watch Party Bundles</a></li>
+          <li><a href="#">Digital Downloads</a></li>
+          <li><a href="#">Pet Collection</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Help</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KITHAUS. Not affiliated with FIFA.</span>
+    <div class="lemon-pill">🍋 Powered by Lemon Squeezy</div>
+    <span>Made for fans · By fans</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" onclick="handleBackdropClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Checkout</div>
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-product" id="modalProductName">Product</div>
+      <div class="modal-price-row">
+        <div class="modal-price-new" id="modalPriceNew">$00</div>
+        <div class="modal-price-old" id="modalPriceOld"></div>
+      </div>
+      <button class="modal-checkout-btn" onclick="goCheckout()">🍋 &nbsp; Checkout with Lemon Squeezy</button>
+      <p class="modal-secure">🔒 &nbsp; Secure · Encrypted · Instant confirmation</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('curRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function loop() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+  curRing.style.left = rx + 'px'; curRing.style.top = ry + 'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.feat-card,.p-card,.bundle-item-card,.review-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.width='16px'; cur.style.height='16px'; curRing.style.width='64px'; curRing.style.height='64px'; curRing.style.opacity='0.25'; });
+  el.addEventListener('mouseleave', () => { cur.style.width='10px'; cur.style.height='10px'; curRing.style.width='40px'; curRing.style.height='40px'; curRing.style.opacity='0.4'; });
+});
+
+// ── COUNTDOWN ──
+(function() {
+  const target = new Date('2026-06-11T18:00:00Z');
+  function tick() {
+    const diff = target - new Date();
+    if (diff <= 0) { document.getElementById('heroTimer').textContent = 'LIVE NOW!'; return; }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('heroTimer').textContent =
+      `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── REVEAL ANIMATIONS ──
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── PRODUCT SCROLL ──
+const ps = document.getElementById('productScroll');
+document.getElementById('scrollLeft').onclick = () => ps.scrollBy({ left: -322, behavior: 'smooth' });
+document.getElementById('scrollRight').onclick = () => ps.scrollBy({ left: 322, behavior: 'smooth' });
+
+// ── MODAL ──
+function openModal(name, priceNew, priceOld, display) {
+  document.getElementById('modalProductName').textContent = display || name;
+  document.getElementById('modalPriceNew').textContent = priceNew;
+  const oldEl = document.getElementById('modalPriceOld');
+  oldEl.textContent = priceOld ? `was ${priceOld}` : '';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function handleBackdropClick(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+function goCheckout() {
+  // 🍋 Replace with your actual Lemon Squeezy product checkout URL
+  window.open('https://your-store.lemonsqueezy.com/checkout', '_blank');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
